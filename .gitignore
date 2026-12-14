@@ -1,1 +1,7 @@
 .DS_Store
+wordpress/.env
+wordpress/data/
+wordpress/import/acceptance-report.json
+wordpress/import/bundle.json
+wordpress/import/faq/in-*.json
+wordpress/import/services.json

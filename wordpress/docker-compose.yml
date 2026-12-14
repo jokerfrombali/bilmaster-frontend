@@ -1,0 +1,71 @@
+name: bilmaster
+
+# BilMaster — WordPress + WooCommerce (MariaDB 11 + PHP 8.3-Apache + WP-CLI), локально на http://localhost:8120
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MARIADB_DATABASE: bilmaster
+      MARIADB_USER: bilmaster
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--innodb-buffer-pool-size=512M"]
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8120:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: bilmaster
+      WORDPRESS_DB_USER: bilmaster
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_MEMORY_LIMIT', '512M');
+        define('DISALLOW_FILE_EDIT', true);
+        define('WP_POST_REVISIONS', 5);
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
+      - ./wp-content/themes/bilmaster:/var/www/html/wp-content/themes/bilmaster
+      - ./php.ini:/usr/local/etc/php/conf.d/bilmaster.ini:ro
+      # 7 710 оригинальных фото — только чтение, без копирования в uploads
+      - ${FORTU_PHOTOS}:/var/www/html/wp-content/uploads/catalog_photos/f:ro
+      - ${WB_PHOTOS}:/var/www/html/wp-content/uploads/catalog_photos/w:ro
+      - ../assets:/var/www/html/wp-content/uploads/bm-design:ro
+
+  wpcli:
+    image: wordpress:cli-php8.3
+    user: "33:33"
+    depends_on: [wordpress]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: bilmaster
+      WORDPRESS_DB_USER: bilmaster
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
+      WP_CLI_PHP_ARGS: "-d memory_limit=2048M"
+      HOME: /tmp
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
+      - ./wp-content/themes/bilmaster:/var/www/html/wp-content/themes/bilmaster
+      - ${FORTU_PHOTOS}:/var/www/html/wp-content/uploads/catalog_photos/f:ro
+      - ${WB_PHOTOS}:/var/www/html/wp-content/uploads/catalog_photos/w:ro
+      - ../assets:/var/www/html/wp-content/uploads/bm-design:ro
+      - ./import:/import
+    entrypoint: ["wp"]
+    profiles: ["cli"]
+
+volumes:
+  db:
+  wp:
