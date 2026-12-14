@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BilMaster — бильярдный магазин и сервис в Москве | Вариант C</title>
+<meta name="description" content="Бильярдный интернет-магазин и сервис: подбор стола по игре и размеру, кии, сукно, шары. Сборка, перетяжка и ремонт столов в Москве и МО.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2a7a3b;--g2:#1f5e2d;--gl:#eaf4ec;--o:#f08a24;--ol:#fff3e6;--ink:#17191c;--mut:#687078;--line:#e4e7ea;--bg:#f5f6f7;--r:8px}
+*{box-sizing:border-box}body{overflow-x:clip}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.55 Inter,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1300px;margin:0 auto;padding:0 20px}
+.ico{width:22px;height:22px}
+/* topbar */
+.tb{border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.tb .wrap{display:flex;gap:22px;height:38px;align-items:center}.tb a:hover{color:var(--g)}.tb .sp{flex:1}
+header{background:#fff;position:sticky;top:0;z-index:40;box-shadow:0 1px 0 var(--line)}
+header .row{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:4px;font-weight:800;font-size:21px;letter-spacing:.5px;text-transform:uppercase}
+.logo i{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffc27a,var(--o) 60%,#b85f0c);margin:0 2px}
+.srch{flex:1;position:relative;min-width:0}.srch input{width:100%;height:44px;border:1px solid var(--line);border-radius:var(--r);padding:0 44px 0 16px;font:inherit;background:var(--bg)}
+.srch input:focus{outline:2px solid var(--g);background:#fff}.srch svg{position:absolute;right:12px;top:11px;color:var(--mut)}
+.tel{line-height:1.2;text-align:right}.tel a{font-weight:700;font-size:17px}.tel button{border:0;background:none;color:var(--g);font-size:12.5px;padding:0;font-weight:600}
+.hi{display:flex;gap:4px}.hi a{position:relative;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:var(--mut);padding:4px 10px}
+.hi a:hover{color:var(--g)}.hi em{position:absolute;top:-2px;right:6px;background:var(--o);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center}
+.cnav{background:var(--g)}.cnav .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+.cnav a{color:#fff;padding:13px 16px;font-weight:600;font-size:14px;white-space:nowrap}.cnav a:hover,.cnav a.on{background:var(--g2)}
+/* home layout */
+.hl{display:grid;grid-template-columns:270px 1fr;gap:24px;margin-top:22px}
+.vmenu{border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
+.vmenu a{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:14px;font-weight:500;border-bottom:1px solid var(--line)}
+.vmenu a:last-child{border:0}.vmenu a:hover{background:var(--gl);color:var(--g)}.vmenu svg{width:20px;height:20px;color:var(--g);flex:none}
+.vmenu a span{margin-left:auto;color:var(--mut);font-size:12px}
+.hb{display:grid;grid-template-rows:auto auto;gap:18px}
+.banner{border-radius:14px;background:linear-gradient(100deg,#13261a 0%,#1d4a2a 45%,#255e36 100%);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:40px 44px;min-height:330px;position:relative;overflow:hidden}
+.banner h1{font-size:40px;line-height:1.08;margin:0 0 14px;letter-spacing:-1px}
+.banner p{color:#c4d6c9;margin:0 0 24px;max-width:440px}
+.banner img{width:115%;filter:drop-shadow(0 30px 30px #0007)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:var(--r);border:0;font-weight:700;font-size:14.5px}
+.btn.o{background:var(--o);color:#fff}.btn.o:hover{background:#dd7716}
+.btn.g{background:var(--g);color:#fff}.btn.g:hover{background:var(--g2)}
+.btn.ln{border:1.5px solid var(--g);color:var(--g);background:#fff}
+.btn.wl{border:1.5px solid #ffffff66;color:#fff;background:transparent}
+.ben{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ben div{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--mut)}.ben b{display:block;color:var(--ink);font-size:14.5px}
+/* matrix */
+.sec{margin:56px 0}.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:20px}
+.sh h2{margin:0;font-size:28px;letter-spacing:-.5px}.sh p{margin:6px 0 0;color:var(--mut)}.sh a{color:var(--g);font-weight:700;white-space:nowrap}
+.mx{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mx th,.mx td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
+.mx tr:last-child td{border-bottom:0}.mx thead th{background:var(--bg);font-weight:700}
+.mx td:first-child,.mx th:first-child{text-align:left;font-weight:700;width:220px}
+.mx td a{display:inline-block;min-width:96px;padding:8px 10px;border-radius:8px;background:var(--gl);color:var(--g);font-weight:700}
+.mx td a:hover{background:var(--g);color:#fff}.mx td a small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
+.mx td.no{color:#c3c8cc}
+/* tabs products */
+.ptabs{display:flex;gap:8px;margin-bottom:18px}.ptabs button{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 18px;font-weight:600;font-size:14px}
+.ptabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.grid.g4{grid-template-columns:repeat(4,1fr)}.card{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;background:#fff;position:relative;transition:.15s}
+.card:hover{border-color:var(--g);box-shadow:0 8px 20px #0000000d}
+.card .pic{aspect-ratio:1;background:var(--bg);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.card .pic img{width:100%;height:100%;object-fit:contain}
+.lbl{position:absolute;top:18px;left:18px;display:flex;gap:4px}.lbl span{font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:var(--o);color:#fff}
+.card .sku{font-size:11.5px;color:var(--mut)}.card .nm{font-size:13.5px;font-weight:500;line-height:1.35;margin:4px 0 8px;flex:1}
+.card .kv{font-size:12px;color:var(--mut);margin-bottom:10px;display:grid;gap:2px}.card .kv b{color:var(--ink);font-weight:600}
+.card .pr{font-size:18px;font-weight:800}.card .pr s{font-size:12.5px;color:var(--mut);font-weight:400;margin-left:6px}
+.card .row2{display:flex;gap:6px;margin-top:10px}.card .row2 .btn{height:38px;flex:1;font-size:13.5px;padding:0 8px}
+.card .av{font-size:12px;color:var(--g);font-weight:600;margin-top:6px}
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.price{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.price div{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line);gap:16px}
+.price div:last-child{border:0}.price div:hover{background:var(--bg)}
+.price span{display:flex;align-items:center;gap:12px;font-weight:600}.price svg{color:var(--g)}.price b{color:var(--g);white-space:nowrap}
+.master{background:var(--ol);border-radius:14px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.master h3{margin:0;font-size:24px;line-height:1.2}.master p{margin:0;color:#5f5244}
+.master form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.master input,.master select{height:46px;border:1px solid #f0d9bf;border-radius:var(--r);padding:0 14px;font:inherit;background:#fff}
+.master .btn{grid-column:span 2}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why div{border:1px solid var(--line);border-radius:14px;padding:22px}
+.why b{display:block;font-size:30px;color:var(--g);letter-spacing:-1px}.why span{font-weight:700;display:block;margin:4px 0}.why p{margin:0;color:var(--mut);font-size:14px}
+/* brands */
+.brands{display:flex;gap:10px;flex-wrap:wrap}.brands a{border:1px solid var(--line);border-radius:30px;padding:10px 18px;font-weight:700;font-size:14px}
+.brands a:hover{border-color:var(--g);color:var(--g)}
+/* articles + faq */
+.af{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.art a{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.art img{width:110px;aspect-ratio:4/3;border-radius:8px;object-fit:cover;flex:none;background:var(--bg)}
+.art small{color:var(--g);font-weight:700;font-size:12px}.art b{display:block;font-size:15px;line-height:1.35;margin-top:2px}
+details{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:0 18px}
+summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--g);font-size:22px;line-height:1}details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--mut);font-size:14px}
+/* footer */
+footer{background:var(--bg);margin-top:70px;padding:46px 0 26px;font-size:14px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer h5{margin:0 0 12px;font-size:15px}footer a{display:block;color:var(--mut);padding:3px 0}footer a:hover{color:var(--g)}
+.copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px}
+/* catalog */
+.crumbs{font-size:13px;color:var(--mut);margin:16px 0 10px}.crumbs a:hover{color:var(--g)}.crumbs span{margin:0 6px}
+h1.pt{font-size:30px;margin:0 0 14px;letter-spacing:-.5px}
+.tagc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tagc a{background:var(--bg);border-radius:6px;padding:7px 12px;font-size:13.5px;font-weight:500}.tagc a:hover,.tagc a.on{background:var(--g);color:#fff}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:18px;position:sticky;top:72px;background:#fff;z-index:5}
+.fbar select{height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;font-size:14px;background:#fff}
+.fbar .sp{flex:1}.vt{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.vt button{border:0;background:#fff;width:40px;height:38px}.vt button.on{background:var(--gl);color:var(--g)}
+.list .card{flex-direction:row;gap:18px;align-items:center}.list .card .pic{width:170px;flex:none;margin:0}.list{grid-template-columns:1fr!important}
+.list .card .kv{grid-template-columns:repeat(3,auto);gap:4px 20px}.list .card .row2{flex-direction:column;width:190px}
+.seo{margin-top:46px;padding:26px;border-radius:14px;background:var(--bg);font-size:14.5px;color:#3c4247}.seo h2{margin-top:0;font-size:22px}
+/* product */
+.ptop{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:13.5px;color:var(--mut);margin-bottom:18px}
+.ptop b{color:var(--ink)}.ptop .ok{color:var(--g);font-weight:700;background:var(--gl);padding:3px 10px;border-radius:20px}
+.pp{display:grid;grid-template-columns:1.1fr 1fr 340px;gap:24px;align-items:start}
+.gal{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px}.gal .main img{display:block}.gal .th{display:grid;gap:8px;align-content:start}
+.gal .th img{width:70px;height:70px;object-fit:contain;background:var(--bg);border-radius:8px;border:2px solid transparent;cursor:pointer}.gal .th img.on{border-color:var(--g)}
+.gal .main{aspect-ratio:1;background:var(--bg);border-radius:12px}.gal .main img{width:100%;height:100%;object-fit:contain}
+.spec h3{margin:0 0 10px;font-size:16px}
+.spec table{width:100%;border-collapse:collapse;font-size:14px}.spec td{padding:8px 10px}.spec tr:nth-child(odd) td{background:var(--bg)}.spec td:first-child{color:var(--mut);border-radius:6px 0 0 6px}.spec td:last-child{font-weight:600;border-radius:0 6px 6px 0}
+.dv{margin-top:18px;border:1px solid var(--line);border-radius:12px}.dv div{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13.5px}.dv div:last-child{border:0}.dv b{color:var(--g)}
+.buy{position:sticky;top:90px;border:2px solid var(--g);border-radius:14px;padding:20px}
+.buy .p{font-size:30px;font-weight:800;letter-spacing:-.5px}.buy s{color:var(--mut);margin-left:6px}
+.buy .btn{width:100%;margin-top:10px;height:50px}
+.oc{display:flex;gap:6px;margin-top:10px}.oc input{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font:inherit;min-width:0}.oc .btn{width:auto;margin:0;height:44px}
+.buy .pay{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}.buy .pay span{background:var(--bg);font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:5px}
+.buy .svc1{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px}.buy .svc1 label{display:flex;gap:8px;align-items:center;padding:3px 0}
+.tabs{margin-top:40px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tabs nav{display:flex;background:var(--bg);overflow-x:auto}.tabs nav button{border:0;background:none;padding:15px 22px;font-weight:600;color:var(--mut);white-space:nowrap}
+.tabs nav button.on{background:#fff;color:var(--ink);box-shadow:inset 0 3px 0 var(--o)}
+.pane{display:none;padding:24px}.pane.on{display:block}
+.gd{display:flex;gap:14px;align-items:center;background:var(--gl);border-radius:12px;padding:16px 18px;margin-top:12px}.gd a{color:var(--g);font-weight:700}
+.toast{position:fixed;top:90px;right:20px;background:var(--g);color:#fff;padding:14px 20px;border-radius:10px;font-weight:600;opacity:0;visibility:hidden;transition:.3s;z-index:99}.toast.on{opacity:1;visibility:visible}
+@media (max-width:1150px){.grid.g4{grid-template-columns:repeat(3,1fr)}.tb{display:none}.grid{grid-template-columns:repeat(3,1fr)}.hl{grid-template-columns:1fr}.vmenu{display:none}.pp{grid-template-columns:1fr 1fr}.buy{grid-column:span 2;position:static}.tel{display:none}}
+@media (max-width:720px){.gal{grid-template-columns:54px minmax(0,1fr)}.gal .th img{width:54px;height:54px}.srch{display:none}.grid.g4{grid-template-columns:1fr 1fr}.hl>*,.hb>*,.grid>*,.pp>*,.af>*,.svc>*{min-width:0}.banner img{width:100%}.master form{grid-template-columns:1fr}.master .btn{grid-column:auto}.list .card{flex-direction:column}.list .card .pic{width:100%}.list .card .row2{width:100%}.fbar{position:static}.fbar select{flex:1;min-width:40%}.tb{display:none}header .row{gap:10px}.logo{font-size:16px}.hi a{padding:4px 6px}.banner{grid-template-columns:1fr;padding:28px}.banner h1{font-size:30px}.ben,.why,.svc,.af{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.mx{font-size:12px;display:block;overflow-x:auto}.pp{grid-template-columns:1fr}.buy{grid-column:auto}footer .cols{grid-template-columns:1fr 1fr}.svc,.af{grid-template-columns:1fr}.hi a span{display:none}}
+</style>
+</head>
+<body>
+<div class="tb"><div class="wrap"><a href="#/o-kompanii">О компании</a><a href="#/dostavka">Доставка и оплата</a><a href="#/garantiya">Гарантия</a><a href="#/uslugi">Услуги</a><a href="#/opt">Опт и клубы</a><a href="#/blog">Статьи</a><a href="#/faq">FAQ</a><span class="sp"></span><span>Москва · ежедневно 9:00–21:00</span><a href="#/kontakty">Контакты</a></div></div>
+<header><div class="wrap row">
+ <a class="logo" href="#/">Бильярд<i></i>Мастер</a>
+ <form class="srch" onsubmit="event.preventDefault();location.hash='#/catalog/kii'"><input placeholder="Поиск по 2 700+ товарам: артикул, бренд, название"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></form>
+ <div class="tel"><a id="tel"></a><br><button>Заказать звонок</button></div>
+ <div class="hi"><a href="#/">♡<span>Отложено</span></a><a href="#/">⇄<span>Сравнение</span></a><a href="#/">🛒<span>Корзина</span><em id="cartN">0</em></a></div>
+</div><nav class="cnav"><div class="wrap" id="cnav"></div></nav></header>
+<main id="app"></main>
+<footer><div class="wrap"><div class="cols">
+ <div><a class="logo" href="#/">Бильярд<i></i>Мастер</a><p style="color:var(--mut)">Магазин и сервисный центр бильярдного оборудования. Москва и МО, доставка по России.</p><a id="ftel" style="font-weight:800;font-size:20px;color:var(--ink)"></a></div>
+ <div><h5>Каталог</h5><div id="fc"></div></div>
+ <div><h5>Сервис</h5><div id="fs"></div></div>
+ <div><h5>Информация</h5><a href="#/dostavka">Доставка и оплата</a><a href="#/garantiya">Гарантия и возврат</a><a href="#/faq">Вопросы и ответы</a><a href="#/blog">Статьи</a><a href="#/kontakty">Контакты</a></div>
+</div><div class="copy">© 2026 BilMaster. Прототип фронтенда, вариант C «Эксперт и сервис». Цены и товары демонстрационные.</div></div></footer>
+<div class="toast" id="toast"></div>
+<script src="../shared/data.js"></script>
+<script>
+const {categories,products,brands,services,articles,seoFilters,icon,fmt,img,cat,byCat,product}=BM;
+const $=s=>document.querySelector(s);
+$('#tel').textContent=$('#ftel').textContent=BM.store.phone;$('#tel').href=$('#ftel').href=BM.store.phoneHref;
+$('#cnav').innerHTML=[['bilyardnye-stoly','Бильярдные столы'],['kii','Кии'],['shary','Шары'],['sukno','Сукно'],['nakleyki-i-kolpachki','Наклейки'],['svetilniki','Светильники'],['kievnicy-i-mebel','Мебель'],['komplektuyushchie-dlya-stolov','Комплектующие'],['chehly-keisy-tubusy','Чехлы'],['igroteka','Игротека']].map(([s,n])=>`<a href="#/catalog/${s}">${n}</a>`).join('')+'<a href="#/uslugi">Услуги</a>';
+$('#fc').innerHTML=categories.slice(0,7).map(c=>`<a href="#/catalog/${c.slug}">${c.name}</a>`).join('');
+$('#fs').innerHTML=services.map(s=>`<a href="#/uslugi">${s.name}</a>`).join('')+'<a href="#/opt">Опт и клубы</a>';
+let n=0;window.addCart=(e,t)=>{e&&e.preventDefault();n++;$('#cartN').textContent=n;const el=$('#toast');el.textContent='✓ Добавлено: '+t.slice(0,40)+'…';el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+const card=p=>{const kv=Object.entries(p.specs).slice(0,3);return `<a class="card" href="#/product/${p.slug}">${p.badge?`<div class="lbl"><span>${p.badge}</span></div>`:''}<div class="pic"><img loading="lazy" src="${img(p)}" alt="${p.name}"></div><span class="sku">Арт. ${p.sku}</span><span class="nm">${p.name}</span><div class="kv">${kv.map(([k,v])=>`<span>${k}: <b>${v}</b></span>`).join('')}</div><div><span class="pr">${fmt(p.price)}${p.old?`<s>${fmt(p.old)}</s>`:''}</span><div class="av">✓ ${p.stock}</div></div><div class="row2"><button class="btn g" onclick="addCart(event,'${p.name.replace(/'/g,'')}')">Купить</button><button class="btn ln" onclick="event.preventDefault()" title="Купить в 1 клик">1 клик</button></div></a>`};
+const crumbs=a=>`<div class="crumbs">${a.map((x,i)=>i<a.length-1?`<a href="${x[1]}">${x[0]}</a><span>→</span>`:x[0]).join('')}</div>`;
+const faq=[['Сколько стоит сборка бильярдного стола?','Сборка стола 7–9 футов — от 12 000 ₽, 10–12 футов с плитой из сланца — от 18 000 ₽. При покупке стола в нашем магазине сборка по Москве — со скидкой.'],['Как часто нужно перетягивать сукно?','В домашнем бильярде — раз в 3–5 лет, в клубе — раз в 6–12 месяцев в зависимости от загрузки стола.'],['Какой размер стола выбрать для комнаты?','К размеру игрового поля прибавьте по 1,5 м с каждой стороны. Для стола 12 футов нужна комната не меньше 6,8 × 5,0 м.'],['Доставляете ли вы в регионы?','Да, по всей России через транспортные компании с обрешёткой и страховкой. Сборку в регионах выполняют наши мастера или партнёры.']];
+
+function home(){
+ BM.setMeta('BilMaster — бильярдный магазин и сервис в Москве','Подбор бильярдного стола по игре и размеру, кии, сукно, шары. Сборка, перетяжка и ремонт столов в Москве и МО.');
+ BM.setLd([{"@context":"https://schema.org","@type":"LocalBusiness","name":"BilMaster","telephone":BM.store.phone,"address":{"@type":"PostalAddress","addressLocality":"Москва"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))}]);
+ const games=[['Русская пирамида','russkaya-piramida',[12,11,10,9,8,7]],['Американский пул','pul',[9,8,7]],['Снукер','snuker',[12,10]],['Трансформеры и мини','transformery-i-mini',[8,7,6]]];
+ const sizes=[12,11,10,9,8,7,6];
+ return `<div class="wrap"><div class="hl"><nav class="vmenu">${categories.map(c=>`<a href="#/catalog/${c.slug}">${icon(c.icon)}${c.name}<span>${c.count}</span></a>`).join('')}</nav>
+ <div class="hb"><section class="banner"><div><h1>Бильярдный магазин и&nbsp;сервисный центр</h1><p>Подберём стол по игре и размеру комнаты, доставим, соберём и обслужим. 2 700+ товаров для бильярда в наличии и под заказ.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn o" href="#matrix" onclick="event.preventDefault();document.getElementById('matrix').scrollIntoView({behavior:'smooth'})">Подобрать стол</a><a class="btn wl" href="#/uslugi">Вызвать мастера</a></div></div><img src="${img(products[0],'transparent')}" alt=""></section>
+ <div class="ben"><div><b>Сборка за 1 день</b>своя бригада мастеров</div><div><b>Доставка по РФ</b>в обрешётке со страховкой</div><div><b>Гарантия 5 лет</b>на столы и работы</div><div><b>Оплата при получении</b>карта, СБП, счёт</div></div></div></div>
+
+ <section class="sec" id="matrix"><div class="sh"><div><h2>Подбор стола: игра × размер</h2><p>Каждая ячейка — отдельная посадочная страница SEO-фильтра из утверждённых 126.</p></div><a href="#/catalog/bilyardnye-stoly">Все столы →</a></div>
+ <div style="overflow-x:auto"><table class="mx"><thead><tr><th>Игра</th>${sizes.map(s=>`<th>${s} фт</th>`).join('')}</tr></thead><tbody>${games.map(([g,s,av])=>`<tr><td>${g}</td>${sizes.map(z=>av.includes(z)?`<td><a href="#/catalog/bilyardnye-stoly/${s}">${z} футов<small>${Math.round(5+((z*7+g.length)%23))} моделей</small></a></td>`:'<td class="no">—</td>').join('')}</tr>`).join('')}</tbody></table></div></section>
+
+ <section class="sec"><div class="sh"><h2>Товары</h2><a href="#/catalog/kii">В каталог →</a></div><div class="ptabs" id="pt">${['Хиты продаж','Новинки','Со скидкой','Для клубов'].map((t,i)=>`<button class="${i?'':'on'}" data-i="${i}">${t}</button>`).join('')}</div><div class="grid" id="pg">${products.slice(0,10).map(card).join('')}</div></section>
+
+ <section class="sec"><div class="sh"><div><h2>Сервис и цены</h2><p>Работаем по Москве и МО, выезд мастера в день обращения.</p></div><a href="#/uslugi">Все услуги →</a></div>
+ <div class="svc"><div class="price">${services.map(s=>`<div><span>${icon(s.icon)}${s.name}</span><b>${s.from}</b></div>`).join('')}<div><span>${icon('rack')}Обслуживание клубов по договору</span><b>индивидуально</b></div></div>
+ <div class="master"><h3>Вызвать мастера или рассчитать перетяжку</h3><p>Опишите задачу — пришлём смету в течение часа. Фото стола ускорит расчёт.</p><form onsubmit="event.preventDefault();this.outerHTML='<p><b>Заявка принята.</b> Мастер свяжется с вами в течение часа.</p>'"><select><option>Перетяжка сукна</option>${services.map(s=>`<option>${s.name}</option>`).join('')}</select><select><option>Стол 12 футов</option><option>11 футов</option><option>10 футов</option><option>9 футов и меньше</option></select><input placeholder="Имя"><input placeholder="Телефон"><button class="btn o">Получить смету</button></form></div></div></section>
+
+ <section class="sec"><div class="sh"><h2>Почему выбирают нас</h2></div><div class="why"><div><b>2 700+</b><span>товаров в каталоге</span><p>Столы, кии, сукно и аксессуары ведущих производителей.</p></div><div><b>5 видов</b><span>сервисных услуг</span><p>Сборка, перетяжка, ремонт луз и резины, перевозка, ремонт киев.</p></div><div><b>B2B</b><span>для бильярдных клубов</span><p>Оптовые цены, отсрочка, обслуживание парка столов по договору.</p></div></div></section>
+
+ <section class="sec"><div class="sh"><h2>Бренды</h2></div><div class="brands">${brands.map(b=>`<a href="#/brands/${b.slug}">${b.name}</a>`).join('')}</div></section>
+
+ <section class="sec af"><div class="art"><div class="sh"><h2>Статьи и гиды</h2><a href="#/blog">Все статьи →</a></div>${articles.map((a,i)=>`<a href="#/blog"><img loading="lazy" src="${img(products[[0,4,7,11][i]])}" alt=""><span><small>${a.hub} · ${a.min} мин</small><b>${a.title}</b></span></a>`).join('')}</div>
+ <div><div class="sh"><h2>Вопросы и ответы</h2><a href="#/faq">Все вопросы →</a></div>${faq.map(([q,a],i)=>`<details ${i?'':'open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section></div>`;}
+
+function homeInit(){const pt=$('#pt');if(!pt)return;const sets=[products.slice(0,10),products.slice(6,16),products.filter(p=>p.old).concat(products.slice(10,18)).slice(0,10),products.filter(p=>p.cat==='bilyardnye-stoly'||p.cat==='svetilniki'||p.cat==='sukno').concat(products).slice(0,10)];
+ pt.onclick=e=>{const b=e.target.closest('button');if(!b)return;pt.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#pg').innerHTML=sets[+b.dataset.i].map(card).join('')}}
+
+function catalog(slug,sub){const c=cat(slug)||categories[0];const s=(c.children||[]).find(x=>x.slug===sub);
+ let list=byCat(c.slug);if(s)list=list.filter(p=>p.sub===s.slug);if(list.length<5)list=list.concat(products.filter(p=>!list.includes(p))).slice(0,10);
+ const h1=s?`${c.name} — ${s.name.toLowerCase()}`:c.name;const path=[['Главная','#/'],['Каталог','#/catalog/bilyardnye-stoly'],[c.name,'#/catalog/'+c.slug]];if(s)path.push([s.name,'']);
+ BM.setMeta(`${h1} — купить в Москве, цены от производителей | BilMaster`,`${h1}: ${c.count} товаров. Доставка по Москве и РФ, сборка, гарантия.`);
+ BM.setLd([BM.crumbsLd(path.map(x=>[x[0],'/'+x[1].replace('#/','')]),BM.BASE),{"@context":"https://schema.org","@type":"CollectionPage","name":h1}]);
+ const f=seoFilters[c.slug]||['В наличии','Со скидкой','Новинки'];
+ return `<div class="wrap">${crumbs(path)}<h1 class="pt">${h1} <span style="color:var(--mut);font-weight:500;font-size:18px">${c.count} товаров</span></h1>
+ <div class="tagc">${(c.children||[]).map(x=>`<a class="${x.slug===sub?'on':''}" href="#/catalog/${c.slug}/${x.slug}">${x.name}</a>`).join('')}${f.map(x=>`<a href="#/catalog/${c.slug}">${x}</a>`).join('')}</div>
+ <div class="fbar"><select><option>Цена</option><option>до 10 000 ₽</option><option>10–50 тыс.</option><option>от 50 000 ₽</option></select><select><option>Бренд</option>${[...new Set(products.map(p=>p.brand))].map(b=>`<option>${b}</option>`).join('')}</select><select><option>Игра</option><option>Пирамида</option><option>Пул</option><option>Снукер</option></select><select><option>Наличие</option><option>В наличии</option></select><span class="sp"></span><select><option>По популярности</option><option>Дешевле</option><option>Дороже</option></select><div class="vt"><button class="on" onclick="view(0,this)" title="Плитка">▦</button><button onclick="view(1,this)" title="Список">☰</button></div></div>
+ <div class="grid g4" id="cg">${list.slice(0,8).map(card).join('')}</div>
+ <div style="text-align:center;margin-top:24px"><button class="btn ln">Показать ещё 24 товара</button></div>
+ <div class="seo"><h2>${c.name}: как выбрать и купить</h2><p>SEO-текст по листу «07 ТЗ страниц»: H2–H3, таблица сравнения, ссылки на SEO-фильтры (${f.slice(0,4).join(', ')}) и на гиды блога по листу «08 Матрица перелинковки». Нефасетные комбинации — <code>noindex, follow</code> + canonical на категорию.</p></div></div>`;}
+window.view=(l,b)=>{$('#cg').classList.toggle('list',!!l);b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+
+function productPage(slug){const p=product(slug)||products[0];const c=cat(p.cat);const sp=Object.entries(p.specs);
+ const path=[['Главная','#/'],['Каталог','#/catalog/bilyardnye-stoly'],[c.name,'#/catalog/'+c.slug],[p.name,'']];
+ BM.setMeta(`${p.name} — купить за ${fmt(p.price)} | BilMaster`,`${p.name}, артикул ${p.sku}. Цена ${fmt(p.price)}, доставка по Москве и РФ, гарантия.`);
+ BM.setLd([BM.productLd(p,BM.BASE),BM.crumbsLd(path.map(x=>[x[0],'/'+x[1].replace('#/','')]),BM.BASE)]);
+ const th=['#f5f6f7','#eef3ef','#f7f1ea','#eceff4','#f2f2f2'].map(b=>img(p,b));const rel=products.filter(x=>x!==p&&x.cat!==p.cat).slice(0,5);const isT=p.cat==='bilyardnye-stoly';
+ return `<div class="wrap">${crumbs(path)}<h1 class="pt" style="font-size:26px">${p.name}</h1>
+ <div class="ptop"><span>Артикул: <b>${p.sku}</b></span><span>Бренд: <b>${p.brand}</b></span><span class="ok">✓ ${p.stock}</span><span>EAN-13: ${p.ean}</span></div>
+ <div class="pp"><div class="gal"><div class="th">${th.map((t,i)=>`<img src="${t}" class="${i?'':'on'}" alt="${p.name} — фото ${i+1}" onclick="mi.src=this.src;this.parentNode.querySelectorAll('img').forEach(x=>x.classList.remove('on'));this.classList.add('on')">`).join('')}</div><div class="main"><img id="mi" src="${th[0]}" alt="${p.name}"></div></div>
+ <div class="spec"><h3>Основные характеристики</h3><table>${sp.slice(0,7).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
+ <div class="dv"><div><span>Доставка по Москве</span><b>завтра</b></div><div><span>Самовывоз из шоурума</span><b>сегодня</b></div><div><span>Доставка по России</span><b>от 3 дней</b></div>${isT?'<div><span>Сборка мастером</span><b>от 12 000 ₽</b></div>':''}</div></div>
+ <aside class="buy"><div><span class="p">${fmt(p.price)}</span>${p.old?`<s>${fmt(p.old)}</s>`:''}</div><button class="btn g" onclick="addCart(null,'${p.name.replace(/'/g,'')}')">В корзину</button>
+ <div class="oc"><input placeholder="+7 (___) ___-__-__"><button class="btn o">В 1 клик</button></div>
+ ${isT?`<div class="svc1"><b>Добавить услуги</b><label><input type="checkbox" checked> Доставка и подъём</label><label><input type="checkbox" checked> Сборка мастером</label><label><input type="checkbox"> Светильник в комплект</label></div>`:`<div class="svc1"><label><input type="checkbox"> ${p.cat==='kii'?'Замена наклейки при покупке':'Подарочная упаковка'}</label></div>`}
+ <div class="pay"><span>Карта</span><span>СБП</span><span>Наличные</span><span>Безнал</span><span>Рассрочка</span></div></aside></div>
+ <div class="tabs"><nav>${['Описание','Характеристики','Доставка и оплата','Сопутствующие товары'].map((t,i)=>`<button class="${i?'':'on'}" onclick="tab(${i})">${t}</button>`).join('')}</nav>
+ <div class="pane on"><p>${p.name}. Описание товара из SEO-карты: назначение, материалы, преимущества, для какой игры и помещения подходит. Тексты очищены от упоминаний поставщиков.</p><div class="gd">📘 <span><b>${articles[p.cat==='kii'?1:0].title}</b><br><a href="#/blog">Читать гид →</a></span></div></div>
+ <div class="pane"><div class="spec"><table>${sp.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}<tr><td>Артикул</td><td>${p.sku}</td></tr><tr><td>EAN-13</td><td>${p.ean}</td></tr></table></div></div>
+ <div class="pane"><p><b>Москва и МО</b> — своя служба доставки, подъём, сборка. <b>Регионы</b> — СДЭК, ПЭК, Деловые Линии. Оплата картой, СБП, наличными или по счёту.</p></div>
+ <div class="pane"><div class="grid">${rel.map(card).join('')}</div></div></div>
+ <section class="sec"><div class="sh"><h2>С этим товаром покупают</h2></div><div class="grid">${rel.map(card).join('')}</div></section></div>`;}
+window.tab=i=>{document.querySelectorAll('.tabs nav button').forEach((b,j)=>b.classList.toggle('on',i===j));document.querySelectorAll('.pane').forEach((b,j)=>b.classList.toggle('on',i===j))};
+function stub(t){BM.setMeta(t+' | BilMaster','');return `<div class="wrap">${crumbs([['Главная','#/'],[t,'']])}<h1 class="pt">${t}</h1><p style="color:var(--mut)">Страница-заглушка прототипа; контент по листу «07 ТЗ страниц».</p><div class="grid">${products.slice(0,5).map(card).join('')}</div></div>`}
+function render(){const r=BM.route();
+ $('#app').innerHTML=r.name==='home'?home():r.name==='catalog'?catalog(r.a,r.b):r.name==='product'?productPage(r.a):r.name==='brands'?catalog('kii'):stub({uslugi:'Услуги и цены',opt:'Опт и бильярдные клубы',blog:'Статьи',dostavka:'Доставка и оплата',garantiya:'Гарантия',faq:'Вопросы и ответы',kontakty:'Контакты','o-kompanii':'О компании'}[r.name]||'Страница');
+ document.querySelectorAll('#cnav a').forEach(a=>a.classList.toggle('on',location.hash.startsWith(a.getAttribute('href'))));if(r.name==='home')homeInit();scrollTo(0,0);}
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
