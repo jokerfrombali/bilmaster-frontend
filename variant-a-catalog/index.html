@@ -37,7 +37,18 @@ nav.n{border-bottom:1px solid var(--line);background:#fff}
 nav.n .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav.n a{white-space:nowrap;padding:12px 14px;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
 nav.n a:hover,nav.n a.on{border-color:var(--g);color:var(--g)}
-nav.n a.sale{color:var(--r)}
+nav.n a.pri{color:var(--g);font-weight:800}
+.sz{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 18px}.sz a{border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px}.sz a:hover{border-color:var(--g);color:var(--g)}
+.pt-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 22px}.pt-mini a{background:#ffffff1a;border-radius:10px;padding:10px;text-align:center}.pt-mini b{display:block;font-size:17px}.pt-mini span{font-size:12px;opacity:.75}
+.svp{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start}
+.ptab{width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.ptab th,.ptab td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right}.ptab th{background:var(--gl);color:var(--g2)}.ptab th:first-child,.ptab td:first-child{text-align:left;font-weight:700}
+.ptwrap{overflow-x:auto}.incl{columns:2;padding-left:20px}.incl li{margin:4px 0}
+.stp{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s;margin:10px 0 30px}.stp div{background:var(--bg);border-radius:12px;padding:14px;font-weight:600;font-size:14px}.stp div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;margin-bottom:8px;font-size:13px}
+.svp details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:8px}.svp summary{cursor:pointer;padding:14px 0;font-weight:700}.svp details p{margin:0 0 14px;color:var(--mut)}
+.order{position:sticky;top:96px;background:var(--g);color:#fff;border-radius:16px;padding:24px}.order h3{margin:0 0 6px;font-size:22px}.order p{opacity:.8;font-size:14px;margin:0 0 14px}
+.order input,.order select{width:100%;height:46px;border:0;border-radius:8px;padding:0 12px;font:inherit;margin-bottom:8px}.order .btn{width:100%;justify-content:center}
+.svcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.svcards a{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}.svcards a:hover{border-color:var(--g)}.svcards svg{width:36px;height:36px;color:var(--g)}.svcards b{font-size:18px}.svcards span{color:var(--mut);font-size:14px}.svcards em{font-style:normal;color:var(--g);font-weight:800;margin-top:auto}
+.svcards a.top{background:var(--gl);border-color:var(--g);grid-row:span 2}
 .mega{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 20px 40px #0002;display:none;border-top:1px solid var(--line)}
 .mega.open{display:block}
 .mega .wrap{display:grid;grid-template-columns:280px 1fr;min-height:380px}
@@ -56,7 +67,7 @@ nav.n a.sale{color:var(--r)}
 .slide{position:relative;border-radius:16px;overflow:hidden;min-height:380px;background:linear-gradient(110deg,#0f3d27 0%,#1f6b45 55%,#2e8b5d 100%);color:#fff;padding:48px}
 .slide h1{font-size:44px;line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-1px;max-width:520px}
 .slide p{max-width:430px;opacity:.85;margin:0 0 24px}
-.slide img{position:absolute;right:-30px;bottom:-10px;width:62%;mix-blend-mode:luminosity;opacity:.95}
+.slide img{position:absolute;right:-30px;bottom:-10px;width:50%;mix-blend-mode:luminosity;opacity:.9;z-index:0}.slide>*:not(img):not(.dots){position:relative;z-index:1}.slide p{max-width:400px}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--rad);border:0;height:48px;padding:0 24px;font-weight:700}
 .btn.w{background:#fff;color:var(--g)}.btn.g{background:var(--g);color:#fff}.btn.g:hover{background:var(--g2)}
 .btn.o{background:#fff;border:2px solid var(--g);color:var(--g)}.btn.r{background:var(--r);color:#fff}
@@ -64,7 +75,7 @@ nav.n a.sale{color:var(--r)}
 .side{display:grid;gap:20px}
 .promo{border-radius:16px;padding:26px;position:relative;overflow:hidden;min-height:180px}
 .promo h3{margin:0 0 6px;font-size:22px;line-height:1.15}.promo p{margin:0;font-size:13.5px;color:var(--mut);max-width:60%}
-.promo img{position:absolute;right:-10px;bottom:-6px;width:55%}
+.promo img{position:absolute;right:-10px;bottom:-6px;width:42%}.promo>*:not(img){position:relative;z-index:1}.promo h3{max-width:70%}
 .promo.a{background:#fff3e9}.promo.b{background:var(--gl)}
 .tag{display:inline-block;background:var(--r);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:6px;margin-bottom:10px}
 /* advantages */
@@ -159,11 +170,11 @@ h1.pt{font-size:34px;margin:0 0 6px;letter-spacing:-.5px;font-weight:800}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:12px;font-weight:600;transition:.3s;z-index:99}
 .toast.on{transform:translateX(-50%)}
 @media (max-width:1100px){.strip{display:none}.cats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.pp{grid-template-columns:1fr 1fr}.buy{grid-column:span 2;position:static}.brands{grid-template-columns:repeat(4,1fr)}.hphone{display:none}}
-@media (max-width:760px){.grid.g3{grid-template-columns:1fr 1fr}.search,.search input{min-width:0}.hic a{width:36px}.logo span{display:none}.tabs nav{overflow-x:auto}.tabs nav button{white-space:nowrap}.pp>*,.grid>*,.lay>*{min-width:0}.gal .th{grid-template-columns:repeat(5,minmax(0,1fr))}.strip,.btn-cat span{display:none}.hero,.band,.lay{grid-template-columns:1fr}.cats,.grid,.blog,.adv,.svc{grid-template-columns:repeat(2,1fr)}.cat.big{grid-column:span 2}.slide h1{font-size:30px}.pp{grid-template-columns:1fr}.buy{grid-column:auto}footer .cols{grid-template-columns:1fr 1fr}.flt{position:static}.h .row{gap:10px}}
+@media (max-width:760px){.svp,.svcards{grid-template-columns:1fr}.stp{grid-template-columns:1fr 1fr}.pt-mini{grid-template-columns:repeat(3,1fr)}.incl{columns:1}.order{position:static}.grid.g3{grid-template-columns:1fr 1fr}.search,.search input{min-width:0}.hic a{width:36px}.logo span{display:none}.tabs nav{overflow-x:auto}.tabs nav button{white-space:nowrap}.pp>*,.grid>*,.lay>*{min-width:0}.gal .th{grid-template-columns:repeat(5,minmax(0,1fr))}.strip,.btn-cat span{display:none}.hero,.band,.lay{grid-template-columns:1fr}.cats,.grid,.blog,.adv,.svc{grid-template-columns:repeat(2,1fr)}.cat.big{grid-column:span 2}.slide h1{font-size:30px}.pp{grid-template-columns:1fr}.buy{grid-column:auto}footer .cols{grid-template-columns:1fr 1fr}.flt{position:static}.h .row{gap:10px}}
 </style>
 </head>
 <body>
-<div class="strip"><div class="wrap"><span><b>Более 900 киев</b> в наличии</span><span>Шоурум в Москве · Пн–Вс 9:00–21:00</span><span class="sp"></span><a href="#/dostavka">Доставка и оплата</a><a href="#/uslugi">Услуги</a><a href="#/opt">Опт и клубы</a><a href="#/blog">Блог</a><a href="#/kontakty">Контакты</a></div></div>
+<div class="strip"><div class="wrap"><span><b>Более 200 столов</b> в шоуруме</span><span><b>Перетяжка за 1 день</b></span><span>Шоурум в Москве · Пн–Вс 9:00–21:00</span><span class="sp"></span><a href="#/dostavka">Доставка и оплата</a><a href="#/opt">Опт и клубы</a><a href="#/blog">Блог</a><a href="#/kontakty">Контакты</a></div></div>
 <header class="h"><div class="wrap row" style="position:relative">
   <a class="logo" href="#/"><i>BM</i><span>BilMaster<small>всё для бильярда</small></span></a>
   <button class="btn-cat" id="catBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Каталог</span></button>
@@ -190,12 +201,12 @@ h1.pt{font-size:34px;margin:0 0 6px;letter-spacing:-.5px;font-weight:800}
 <div class="toast" id="toast"></div>
 <script src="../shared/data.js"></script>
 <script>
-const {categories,products,brands,services,articles,seoFilters,icon,fmt,img,cat,byCat,product}=BM;
+const {categories,products,brands,services,articles,seoFilters,icon,fmt,img,cat,byCat,product,tables,cues,others,service,price}=BM;
 const $=s=>document.querySelector(s);
 $('#ph').textContent=BM.store.phone;$('#ph').href=BM.store.phoneHref;$('#fph').textContent=BM.store.phone;
-$('#topnav').innerHTML=[['bilyardnye-stoly','Столы'],['kii','Кии'],['sukno','Сукно'],['shary','Шары'],['nakleyki-i-kolpachki','Наклейки'],['svetilniki','Светильники'],['kievnicy-i-mebel','Мебель'],['chehly-keisy-tubusy','Чехлы и тубусы'],['komplektuyushchie-dlya-stolov','Комплектующие'],['igroteka','Игротека']].map(([s,n])=>`<a href="#/catalog/${s}">${n}</a>`).join('')+`<a class="sale" href="#/catalog/bilyardnye-stoly">Распродажа</a>`;
+$('#topnav').innerHTML=[['#/catalog/bilyardnye-stoly','Бильярдные столы','b'],['#/uslugi/peretyazhka-sukna','Перетяжка столов','b'],['#/uslugi/sborka-bilyardnyh-stolov','Сборка'],['#/uslugi/remont-stolov-luz-reziny','Ремонт столов'],['#/uslugi','Все услуги'],['#/catalog/kii','Кии'],['#/catalog/sukno','Сукно'],['#/catalog/shary','Шары'],['#/catalog/svetilniki','Светильники'],['#/catalog/kievnicy-i-mebel','Мебель'],['#/catalog/igroteka','Игротека']].map(([h,n,b])=>`<a class="${b?'pri':''}" href="${h}">${n}</a>`).join('');
 $('#fcat').innerHTML=categories.slice(0,7).map(c=>`<a href="#/catalog/${c.slug}">${c.name}</a>`).join('');
-$('#fsvc').innerHTML=services.slice(0,4).map(s=>`<a href="#/uslugi">${s.name}</a>`).join('');
+$('#fsvc').innerHTML=services.map(s=>`<a href="#/uslugi/${s.slug}">${s.name}</a>`).join('');
 /* mega menu */
 const mega=$('#mega');
 $('#megaList').innerHTML=categories.map((c,i)=>`<li><a href="#/catalog/${c.slug}" data-i="${i}" class="${i?'':'on'}">${icon(c.icon)}${c.name}<span>${c.count}</span></a></li>`).join('');
@@ -213,23 +224,50 @@ const card=p=>`<a class="card" href="#/product/${p.slug}">${p.badge?`<span class
 const crumbs=a=>`<div class="crumbs">${a.map((x,i)=>i<a.length-1?`<a href="${x[1]}">${x[0]}</a><span>›</span>`:`<b>${x[0]}</b>`).join('')}</div>`;
 
 function home(){
- BM.setMeta('BilMaster — интернет-магазин бильярдного оборудования в Москве','Бильярдные столы, кии, сукно, шары и аксессуары. Доставка по Москве и РФ, сборка и перетяжка столов.');
+ BM.setMeta('Бильярдные столы купить в Москве — продажа, сборка и перетяжка | BilMaster','Бильярдные столы 7–12 футов для русской пирамиды, пула и снукера. Перетяжка, сборка и ремонт столов в Москве и МО. Кии и аксессуары.');
  BM.setLd([{"@context":"https://schema.org","@type":"Store","name":"BilMaster","telephone":BM.store.phone,"address":{"@type":"PostalAddress","addressLocality":"Москва"}}]);
- const t=products[0],c=products[4],b=products[9];
+ const t=products[0],pk=service('peretyazhka-sukna');
+ const games=[['Русская пирамида','russkaya-piramida'],['Американский пул','pul'],['Снукер','snuker'],['Трансформеры и мини','transformery-i-mini']];
  return `<div class="wrap">
- <section class="hero"><div class="slide"><span class="tag">НОВЫЙ РАЗДЕЛ</span><h1 class="h1s">Товары недели: кии со скидкой до&nbsp;30%</h1><p>Пирамида, пул и снукер. Подбор под руку в шоуруме, замена наклейки в день покупки.</p><a class="btn w" href="#/catalog/kii">Смотреть кии →</a><img src="${img(c,'transparent')}" alt=""><div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
- <div class="side"><a class="promo a" href="#/catalog/bilyardnye-stoly"><span class="tag">ПОДАРОК</span><h3>Стол 12 футов + сборка бесплатно</h3><p>При заказе до 31 декабря</p><img src="${img(t,'transparent')}" alt=""></a>
- <a class="promo b" href="#/catalog/shary"><h3>Шары 68 мм от 6 900 ₽</h3><p>Для русской пирамиды, в наличии</p><img src="${img(b,'transparent')}" alt=""></a></div></section>
- <div class="adv"><div>${icon('truck')}<span><b>Доставка по РФ</b>по Москве — от 1 дня</span></div><div>${icon('tools')}<span><b>Сборка и перетяжка</b>своя сервисная бригада</span></div><div>${icon('cue')}<span><b>Тест кия в шоуруме</b>подбор под вашу руку</span></div><div>${icon('parts')}<span><b>Гарантия до 5 лет</b>на бильярдные столы</span></div></div>
- <section class="sec"><div class="sec-h"><h2>Популярные категории</h2><a href="#/catalog/bilyardnye-stoly">Весь каталог →</a></div><div class="cats">
- <a class="cat big" href="#/catalog/bilyardnye-stoly"><b>Бильярдные столы</b><span>от 7 до 12 футов · 214 моделей</span><img src="${img(t,'transparent')}" alt=""></a>
- ${categories.slice(1).map(c=>`<a class="cat" href="#/catalog/${c.slug}">${icon(c.icon)}<b>${c.name}</b><span>${c.count} товаров</span></a>`).join('')}</div></section>
- <section class="sec"><div class="sec-h"><h2>Хиты продаж</h2><a href="#/catalog/kii">Все хиты →</a></div><div class="grid">${products.slice(0,8).map(card).join('')}</div></section>
- <section class="sec"><div class="sec-h"><h2>Бренды</h2><a href="#/catalog/kii">Все бренды →</a></div><div class="brands">${brands.map(b=>`<a href="#/brands/${b.slug}">${b.name.split(' · ').join('<br>')}</a>`).join('')}</div></section>
- <section class="sec band"><div><h2>Сервис для столов и киев</h2><p>Соберём, перетянем, отремонтируем. Выезд мастера по Москве и МО, работаем с клубами по договору.</p><a class="btn w" href="#/uslugi">Рассчитать стоимость</a></div><div class="svc">${services.map(s=>`<a href="#/uslugi">${icon(s.icon)}<b>${s.name}</b><span>${s.from}</span></a>`).join('')}<a href="#/opt">${icon('rack')}<b>Опт и клубы</b><span>спеццены от 5 столов</span></a></div></section>
- <section class="sec"><div class="sec-h"><h2>Новинки</h2><a href="#/catalog/sukno">Все новинки →</a></div><div class="grid">${products.slice(8,16).map(card).join('')}</div></section>
+ <section class="hero"><div class="slide"><span class="tag">ШОУРУМ В МОСКВЕ</span><h1 class="h1s">Бильярдные столы 7–12 футов с&nbsp;доставкой и сборкой</h1><p>Русская пирамида, пул и снукер. Плита из сланца 25–45 мм, массив дуба и ясеня. Сборка при покупке — бесплатно.</p><a class="btn w" href="#/catalog/bilyardnye-stoly">Выбрать стол →</a><img src="${img(t,'transparent')}" alt=""><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+ <div class="side"><a class="promo a" href="#/uslugi/peretyazhka-sukna"><span class="tag">ЗА 1 ДЕНЬ</span><h3>Перетяжка стола от 9 500 ₽</h3><p>Выезд мастера по Москве и МО, сукно Simonis и Hainsworth</p><img src="${img(products[7],'transparent')}" alt=""></a>
+ <a class="promo b" href="#/uslugi/sborka-bilyardnyh-stolov"><h3>Сборка и ремонт столов</h3><p>Выверка плиты 0,1 мм, замена резины и луз</p><img src="${img(products[1],'transparent')}" alt=""></a></div></section>
+ <div class="adv"><div>${icon('table')}<span><b>200+ столов</b>в шоуруме и под заказ</span></div><div>${icon('cloth')}<span><b>Перетяжка за 1 день</b>своя бригада мастеров</span></div><div>${icon('truck')}<span><b>Доставка и сборка</b>по Москве и всей РФ</span></div><div>${icon('parts')}<span><b>Гарантия до 5 лет</b>на столы и работы</span></div></div>
+
+ <section class="sec"><div class="sec-h"><h2>Бильярдные столы</h2><a href="#/catalog/bilyardnye-stoly">Все 214 столов →</a></div>
+ <div class="chips" style="margin:0 0 12px">${games.map(([n,s])=>`<a class="chip" href="#/catalog/bilyardnye-stoly/${s}">${n}</a>`).join('')}</div>
+ <div class="sz">${[12,11,10,9,8,7].map(z=>`<a href="#/catalog/bilyardnye-stoly">${z} футов</a>`).join('')}<a href="#/catalog/bilyardnye-stoly">Для дома</a><a href="#/catalog/bilyardnye-stoly">Для клуба</a></div>
+ <div class="grid">${tables().slice(0,8).map(card).join('')}</div></section>
+
+ <section class="sec band"><div><h2>Перетяжка, сборка и ремонт столов</h2><p>Своя сервисная бригада. Выезд по Москве и МО в день обращения, работа за 1 день, гарантия.</p><a class="btn w" href="#/uslugi/peretyazhka-sukna">Цены на перетяжку</a>
+ <div class="pt-mini">${pk.table.rows.map(r=>`<a href="#/uslugi/peretyazhka-sukna"><b>${r[0].split(' ')[0]} фт</b><span>от ${fmt(r[2])}</span></a>`).join('')}</div><small style="opacity:.7">Перетяжка «под ключ» с сукном Eurosprint</small></div>
+ <div class="svc">${services.map(s=>`<a href="#/uslugi/${s.slug}">${icon(s.icon)}<b>${s.name}</b><span>${s.from} · ${s.time}</span></a>`).join('')}<a href="#/opt">${icon('rack')}<b>Обслуживание клубов</b><span>по договору</span></a></div></section>
+
+ <section class="sec"><div class="sec-h"><h2>Бильярдные кии</h2><a href="#/catalog/kii">Все 912 киев →</a></div><div class="chips" style="margin:0 0 16px"><a class="chip" href="#/catalog/kii/russkaya-piramida">Для пирамиды</a><a class="chip" href="#/catalog/kii/pul">Для пула</a><a class="chip" href="#/catalog/kii/snuker-i-shafti">Снукер и шафты</a><a class="chip" href="#/uslugi/remont-kiev-zamena-nakleyki">Замена наклейки — от 600 ₽</a></div><div class="grid">${cues().slice(0,4).map(card).join('')}</div></section>
+
+ <section class="sec"><div class="sec-h"><h2>Всё для бильярда</h2></div><div class="cats">${categories.filter(c=>!['bilyardnye-stoly','kii'].includes(c.slug)).map(c=>`<a class="cat" href="#/catalog/${c.slug}">${icon(c.icon)}<b>${c.name}</b><span>${c.count} товаров</span></a>`).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>Популярные аксессуары</h2></div><div class="grid">${others().slice(0,8).map(card).join('')}</div></section>
+ <section class="sec"><div class="sec-h"><h2>Бренды</h2></div><div class="brands">${brands.map(b=>`<a href="#/brands/${b.slug}">${b.name.split(' · ').join('<br>')}</a>`).join('')}</div></section>
  <section class="sec"><div class="sec-h"><h2>Гиды и статьи</h2><a href="#/blog">Блог →</a></div><div class="blog">${articles.map((a,i)=>`<a class="post" href="#/blog"><img loading="lazy" src="${img(products[[0,4,7,11][i]])}" alt=""><div><small>${a.hub} · ${a.min} мин</small><b>${a.title}</b></div></a>`).join('')}</div></section>
  </div>`;}
+
+function servicesHub(){BM.setMeta('Услуги для бильярдных столов в Москве: перетяжка, сборка, ремонт | BilMaster','Перетяжка сукна, сборка, ремонт и перевозка бильярдных столов, ремонт киев. Выезд мастера по Москве и МО.');
+ BM.setLd([BM.crumbsLd([['Главная','/'],['Услуги','/uslugi/']],BM.BASE)]);
+ return `<div class="wrap">${crumbs([['Главная','#/'],['Услуги','']])}<h1 class="pt">Услуги для бильярдных столов</h1><p style="color:var(--mut);margin:0 0 24px">Своя сервисная бригада, выезд по Москве и МО в день обращения.</p>
+ <div class="svcards">${services.map(s=>`<a class="${s.top?'top':''}" href="#/uslugi/${s.slug}">${icon(s.icon)}<b>${s.name}</b><span>${s.intro}</span><em>${s.from}</em></a>`).join('')}<a href="#/opt">${icon('rack')}<b>Обслуживание клубов</b><span>Парк столов по договору: перетяжка, ремонт, плановое ТО.</span><em>индивидуально</em></a></div></div>`;}
+
+function servicePage(slug){const sv=service(slug);if(!sv)return servicesHub();
+ BM.setMeta(sv.title,sv.desc);const path=[['Главная','#/'],['Услуги','#/uslugi'],[sv.name,'']];
+ BM.setLd([...BM.serviceLd(sv,BM.BASE),BM.crumbsLd([['Главная','/'],['Услуги','/uslugi/'],[sv.name,'/uslugi/'+sv.slug+'/']],BM.BASE)]);
+ const rel=sv.slug==='remont-kiev-zamena-nakleyki'?products.filter(p=>p.cat==='nakleyki-i-kolpachki'||p.cat==='kii'):products.filter(p=>p.cat==='sukno'||p.cat==='bilyardnye-stoly');
+ return `<div class="wrap">${crumbs(path)}<h1 class="pt">${sv.h1}</h1><div style="color:var(--mut);margin-bottom:22px">${sv.from} · срок ${sv.time} · Москва и МО</div>
+ <div class="svp"><div><p style="font-size:16px">${sv.intro}</p>
+ <h2>Цены</h2><div class="ptwrap"><table class="ptab"><thead><tr>${sv.table.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${sv.table.rows.map(r=>`<tr>${r.map(c=>`<td>${price(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><small style="color:var(--mut)">${sv.table.note}</small>
+ <h2>Что входит</h2><ul class="incl">${sv.includes.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <h2>Как мы работаем</h2><div class="stp">${sv.steps.map(x=>`<div>${x}</div>`).join('')}</div>
+ <h2>Вопросы и ответы</h2>${sv.faq.map(([q,a],i)=>`<details ${i?'':'open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+ <aside class="order"><h3>Вызвать мастера</h3><p>Перезвоним за 15 минут и назовём точную цену.</p><form onsubmit="event.preventDefault();this.innerHTML='<p><b>Заявка принята.</b> Мастер свяжется с вами.</p>'"><select><option>${sv.name}</option>${services.filter(x=>x!==sv).map(x=>`<option>${x.name}</option>`).join('')}</select><select><option>Стол 12 футов</option><option>11 футов</option><option>10 футов</option><option>9 футов и меньше</option></select><input placeholder="Телефон"><button class="btn r">Получить смету</button></form></aside></div>
+ <section class="sec" style="margin-top:40px"><div class="sec-h"><h2>${sv.slug==='remont-kiev-zamena-nakleyki'?'Кии и наклейки':'Столы и сукно'}</h2></div><div class="grid">${rel.slice(0,4).map(card).join('')}</div></section></div>`;}
 
 function catalog(slug,sub){
  const c=cat(slug)||categories[0];const s=(c.children||[]).find(x=>x.slug===sub);
@@ -284,7 +322,7 @@ window.tab=i=>{document.querySelectorAll('.tabs nav button').forEach((b,j)=>b.cl
 window.q=d=>{const el=$('#qty');el.value=Math.max(1,(+el.value||1)+d)};
 function stub(t){BM.setMeta(t+' | BilMaster','');return `<div class="wrap">${crumbs([['Главная','#/'],[t,'']])}<h1 class="pt">${t}</h1><p style="color:var(--mut)">Страница-заглушка прототипа. Контент — по листу «07 ТЗ страниц».</p><div class="grid">${products.slice(0,4).map(card).join('')}</div></div>`}
 function render(){const r=BM.route();mega.classList.remove('open');
- const v=r.name==='catalog'?catalog(r.a,r.b):r.name==='product'?productPage(r.a):r.name==='home'?home():r.name==='brands'?catalog('kii'):stub({uslugi:'Услуги',opt:'Опт и клубы',blog:'Блог',dostavka:'Доставка и оплата',garantiya:'Гарантия',faq:'FAQ',kontakty:'Контакты'}[r.name]||'Страница');
+ const v=r.name==='uslugi'?(r.a?servicePage(r.a):servicesHub()):r.name==='catalog'?catalog(r.a,r.b):r.name==='product'?productPage(r.a):r.name==='home'?home():r.name==='brands'?catalog('kii'):stub({uslugi:'Услуги',opt:'Опт и клубы',blog:'Блог',dostavka:'Доставка и оплата',garantiya:'Гарантия',faq:'FAQ',kontakty:'Контакты'}[r.name]||'Страница');
  $('#app').innerHTML=v;document.querySelectorAll('#topnav a').forEach(a=>a.classList.toggle('on',location.hash.startsWith(a.getAttribute('href'))));scrollTo(0,0);}
 addEventListener('hashchange',render);render();
 </script>
