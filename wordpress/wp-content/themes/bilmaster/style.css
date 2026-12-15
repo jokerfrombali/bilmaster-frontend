@@ -186,6 +186,23 @@ body.bm{background:#fff;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-ser
 .bm-onreq{font-size:.8em;color:var(--g);font-weight:800}
 .bm .woocommerce-result-count{color:var(--mut);font-size:13px}
 
+/* ===== раскрывающийся калькулятор под первым экраном ===== */
+.bm-heroact{display:flex;flex-wrap:wrap;gap:10px}.bm-heroact .bm-btn--line{color:#fff!important;border-color:#ffffffaa}
+.bm-calcbox{scroll-margin-top:170px;margin:0 0 22px;border-radius:18px;background:var(--g);color:#fff;overflow:hidden;box-shadow:0 10px 30px #06473622}
+.bm-calcbox summary{list-style:none;display:flex;align-items:center;gap:18px;padding:18px 22px;cursor:pointer}
+.bm-calcbox summary::-webkit-details-marker{display:none}
+.bm-calcbox-ico{flex:none;width:58px;height:58px;border-radius:14px;background:#ffffff1a;display:grid;place-items:center;color:var(--pop)}.bm-calcbox-ico svg{width:36px;height:36px}
+.bm-calcbox-t{flex:1;display:flex;flex-direction:column;gap:2px}.bm-calcbox-t b{font:700 22px/1.15 sport,Arial;text-transform:uppercase}.bm-calcbox-t small{opacity:.85;font-size:14px}
+.bm-calcbox-btn{flex:none;background:var(--pop);color:#113e28;font-weight:800;border-radius:30px;padding:12px 20px;display:flex;align-items:center;gap:8px}
+.bm-calcbox-btn::after{content:"↓";transition:transform .25s}.bm-calcbox[open] .bm-calcbox-btn::after{transform:rotate(180deg)}
+.bm-calcbox[open] .bm-calcbox-btn{background:#fff}
+.bm-calcbox-body{background:#fff;color:var(--ink);padding:4px}
+.bm-calcbox-body .bm-rc--card{margin:0;border-radius:14px}
+.bm-calcbox[open] .bm-calcbox-body{animation:bmOpen .35s ease}
+@keyframes bmOpen{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.bm-calcbox summary{flex-wrap:wrap;padding:16px}.bm-calcbox-ico{width:46px;height:46px}.bm-calcbox-t b{font-size:19px}.bm-calcbox-btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.bm-calcbox[open] .bm-calcbox-body{animation:none}}
+
 /* ===== сетка игра × размер ===== */
 .bm-gridwrap{overflow-x:auto;margin:8px 0 20px}
 .bm-gridt{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:640px;font-size:14px}

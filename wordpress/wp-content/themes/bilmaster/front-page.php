@@ -13,20 +13,35 @@ uasort($size_filters, fn($a, $b) => (int) $b['label'] <=> (int) $a['label']);
 $A = BM_URI . '/assets/';
 ?>
 <div class="bm-wrap">
-	<section class="bm-hero3" style="--hero:url(<?php echo esc_url($A . 'room.jpg'); ?>)">
-		<span class="bm-tag">Калькулятор бильярдной · 3D</span>
-		<h1>Бильярдные столы 7–12 футов: подберём размер под вашу комнату</h1>
-		<p class="bm-lead-p">Введите длину и ширину помещения — покажем стол в 3D, место для кия и подходящие модели. Доставка, сборка и выверка плиты — нашими мастерами.</p>
-		<?php echo do_shortcode('[bm_room_calc mode="hero"]'); ?>
+	<section class="bm-hero">
+		<div class="bm-slide" style="--hero:url(<?php echo esc_url($A . 'room.jpg'); ?>);--hero-sm:url(<?php echo esc_url($A . 'room-sm.jpg'); ?>)">
+			<span class="bm-tag">Шоурум в Москве</span>
+			<h1>Бильярдные столы 7–12 футов с&nbsp;доставкой и&nbsp;сборкой</h1>
+			<p>Русская пирамида, пул и снукер. Плита из сланца, массив дуба и ясеня. Сборка и выверка плиты — нашими мастерами.</p>
+			<div class="bm-heroact">
+				<a class="bm-btn bm-btn--pop" href="<?php echo esc_url(get_term_link($tables)); ?>">Выбрать стол →</a>
+				<button type="button" class="bm-btn bm-btn--line" data-bm-calc-open aria-controls="bm-calc">Рассчитать комнату в 3D</button>
+			</div>
+			<span class="bm-phtag">Русская пирамида · 12 футов</span>
+		</div>
+		<div class="bm-side">
+			<a class="bm-promo bm-promo--a" style="--bg:url(<?php echo esc_url($A . 'service-sm.jpg'); ?>)" href="<?php echo esc_url(get_permalink($peret)); ?>">
+				<span class="bm-tag bm-tag--red">За 1 день</span><h2>Перетяжка стола <?php echo esc_html(get_post_meta($peret->ID ?? 0, 'bm_from', true)); ?></h2><p>Выезд мастера по Москве и МО, сукно Iwan Simonis, Hainsworth, Eurosprint</p>
+			</a>
+			<a class="bm-promo bm-promo--b" style="--bg:url(<?php echo esc_url($A . 'service-sm.jpg'); ?>)" href="<?php echo esc_url(get_permalink($sborka)); ?>">
+				<h2>Сборка и ремонт столов</h2><p>Выверка плиты 0,1 мм, замена резины и луз</p>
+			</a>
+		</div>
 	</section>
-	<div class="bm-promos">
-		<a class="bm-promo bm-promo--a" style="--bg:url(<?php echo esc_url($A . 'service-sm.jpg'); ?>)" href="<?php echo esc_url(get_permalink($peret)); ?>">
-			<span class="bm-tag bm-tag--red">За 1 день</span><h2>Перетяжка стола <?php echo esc_html(get_post_meta($peret->ID ?? 0, 'bm_from', true)); ?></h2><p>Выезд мастера по Москве и МО, сукно Iwan Simonis, Hainsworth, Eurosprint</p>
-		</a>
-		<a class="bm-promo bm-promo--b" style="--bg:url(<?php echo esc_url($A . 'service-sm.jpg'); ?>)" href="<?php echo esc_url(get_permalink($sborka)); ?>">
-			<h2>Сборка и ремонт столов</h2><p>Выверка плиты 0,1 мм, замена резины и луз</p>
-		</a>
-	</div>
+
+	<details class="bm-calcbox" id="bm-calc">
+		<summary>
+			<span class="bm-calcbox-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 18 24 8l18 10-18 10z"/><path d="M6 18v14l18 10V28M42 18v14L24 42"/><path d="M17 19l7-4 7 4-7 4z" fill="currentColor" opacity=".35"/></svg></span>
+			<span class="bm-calcbox-t"><b>Поместится ли стол в вашу комнату?</b><small>Введите размеры помещения — покажем бильярдную в 3D и подскажем размер стола и длину кия</small></span>
+			<span class="bm-calcbox-btn">Рассчитать в 3D</span>
+		</summary>
+		<div class="bm-calcbox-body"><?php echo do_shortcode('[bm_room_calc]'); ?></div>
+	</details>
 
 	<div class="bm-adv">
 		<div><?php echo bm_icon('table'); ?><span><b><?php echo bm_cat_total($tables); ?> столов</b>в шоуруме и под заказ</span></div>
