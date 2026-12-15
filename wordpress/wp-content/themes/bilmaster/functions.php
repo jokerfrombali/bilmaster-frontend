@@ -82,6 +82,65 @@ add_shortcode('bm_services', function () {
     return $o . '</div>';
 });
 
+/* ------------------------------------------------------------------ SEO-сетка «игра × размер» */
+function bm_grid_table() {
+    $cells = [];
+    foreach ((array) get_option('bm_filters', []) as $f) if (!empty($f['grid'])) $cells[$f['grid']['game']][$f['grid']['size']] = $f;
+    $rows = ['russkaya-piramida' => 'Русская пирамида', 'pul' => 'Американский пул', 'snuker' => 'Снукер'];
+    $o = '<div class="bm-gridwrap"><table class="bm-gridt"><caption>Бильярдные столы: игра × размер</caption><thead><tr><th scope="col">Игра</th>';
+    foreach (range(7, 12) as $n) $o .= '<th scope="col">' . $n . ' фт</th>';
+    $o .= '</tr></thead><tbody>';
+    foreach ($rows as $g => $name) {
+        $o .= '<tr><th scope="row"><a href="' . esc_url(bm_cat_url($g)) . '">' . esc_html($name) . '</a></th>';
+        foreach (range(7, 12) as $n) {
+            $f = $cells[$g][$n] ?? null;
+            if (!$f) { $o .= '<td class="is-na">—</td>'; continue; }
+            $t = get_term((int) $f['term_id'], 'bm_filter');
+            $c = ($t && !is_wp_error($t)) ? (int) $t->count : 0;
+            $o .= '<td><a href="' . esc_url(home_url($f['url'])) . '"><b>' . $n . ' футов</b><small>' . ($c ? $c . ' ' . _n('модель', 'модели', $c, 'bilmaster') : 'под заказ') . '</small></a></td>';
+        }
+        $o .= '</tr>';
+    }
+    return $o . '</tbody></table></div>';
+}
+add_action('woocommerce_before_shop_loop', function () {
+    if (is_product_category(['bilyardnye-stoly', 'russkaya-piramida', 'pul', 'snuker']) && !is_paged()) {
+        echo bm_grid_table();
+        if (is_product_category('bilyardnye-stoly')) echo do_shortcode('[bm_room_calc]');
+    }
+}, 6);
+
+/* ------------------------------------------------------------------ калькулятор бильярдной [bm_room_calc] */
+add_shortcode('bm_room_calc', function ($atts) {
+    $a = shortcode_atts(['game' => 'russkaya-piramida', 'mode' => 'card', 'l' => '6.0', 'w' => '4.5'], $atts);
+    $grid = [];
+    foreach ((array) get_option('bm_filters', []) as $f) if (!empty($f['grid'])) $grid[$f['grid']['game']][$f['grid']['size']] = home_url($f['url']);
+    $data = [
+        'default_game' => $a['game'],
+        'games' => [
+            'russkaya-piramida' => ['name' => 'Русская пирамида', 'cue' => 1.6, 'sizes' => [7 => [1.98, 0.99], 8 => [2.24, 1.12], 9 => [2.54, 1.27], 10 => [2.84, 1.42], 11 => [3.2, 1.6], 12 => [3.6, 1.8]]],
+            'pul' => ['name' => 'Американский пул', 'cue' => 1.47, 'sizes' => [7 => [1.98, 0.99], 8 => [2.24, 1.12], 9 => [2.54, 1.27]]],
+            'snuker' => ['name' => 'Снукер', 'cue' => 1.45, 'sizes' => [10 => [3.05, 1.52], 11 => [3.35, 1.68], 12 => [3.57, 1.78]]],
+        ],
+        'links' => ['grid' => $grid, 'tables' => bm_cat_url('bilyardnye-stoly'), 'transformers' => bm_cat_url('transformery-i-mini'),
+            'short_cues' => bm_cat_url('kii'), 'zamer' => bm_page_url('kontakty') . '#zayavka'],
+    ];
+    wp_enqueue_script('bm-room-calc', BM_URI . '/assets/room-calc.js', [], filemtime(get_stylesheet_directory() . '/assets/room-calc.js'), ['strategy' => 'defer', 'in_footer' => true]);
+    $games = '';
+    foreach ($data['games'] as $k => $g) $games .= '<button type="button" data-game="' . esc_attr($k) . '" aria-pressed="' . ($k === $a['game'] ? 'true' : 'false') . '">' . esc_html($g['name']) . '</button>';
+    $num = fn($n, $lbl, $v, $min, $max) => '<label class="rc-f"><span>' . $lbl . '</span><span class="rc-in"><input type="number" inputmode="decimal" name="' . $n . '" value="' . esc_attr($v) . '" min="' . $min . '" max="' . $max . '" step="0.1"><em>м</em></span><input type="range" name="r' . $n . '" value="' . esc_attr($v) . '" min="' . $min . '" max="' . $max . '" step="0.1" aria-label="' . $lbl . '"></label>';
+    return '<div class="bm-rc bm-rc--' . esc_attr($a['mode']) . '"><script type="application/json">' . wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>'
+        . '<div class="rc-form"><div class="rc-games" role="group" aria-label="Игра">' . $games . '</div>'
+        . '<div class="rc-dims">' . $num('L', 'Длина комнаты', $a['l'], 3, 12) . $num('W', 'Ширина комнаты', $a['w'], 2.5, 9) . '</div>'
+        . '<div class="rc-result" aria-live="polite"></div></div>'
+        . '<div class="rc-scene" tabindex="0" role="img" aria-label="3D-модель комнаты со столом. Поворачивайте мышью, пальцем или стрелками.">'
+        . '<div class="rc-world"><div class="rc-floor"><span class="rc-dimL"></span><span class="rc-dimW"></span>'
+        . '<div class="rc-zone rc-zone--short"></div><div class="rc-zone rc-zone--full"></div>'
+        . '<div class="rc-table"><div class="rc-top"><i class="rc-felt"></i><i class="rc-cue"></i></div><b class="rc-s1"></b><b class="rc-s2"></b><b class="rc-s3"></b><b class="rc-s4"></b></div></div>'
+        . '<div class="rc-wall rc-wall--back"></div><div class="rc-wall rc-wall--left"></div></div>'
+        . '<span class="rc-hint">Покрутите модель · зелёная зона — место для кия, жёлтая — с укороченным кием</span></div></div>';
+});
+
 /* ------------------------------------------------------------------ статьи и страницы: ИИ-дружелюбная структура */
 // 1) оглавление по H2 (якоря), 2) «Коротко», 3) FAQ-блок из bm_faq (+ FAQPage JSON-LD в плагине), 4) товары хаба, 5) дата и эксперт
 add_filter('the_content', function ($c) {

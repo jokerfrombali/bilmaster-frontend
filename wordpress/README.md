@@ -19,6 +19,8 @@ cd wordpress && docker compose up -d      # запуск
 | SEO: 125 SEO-посадочных фильтров, `/brands/`, noindex фасетов, robots.txt, Schema, 301 дублей, перелинковка | `wp-content/mu-plugins/bilmaster-seo.php` |
 | FAQ в каждой статье (без FAQ статья не публикуется), FAQPage, speakable, `/llms.txt`, `/llms-full.txt` | `wp-content/mu-plugins/bilmaster-ai.php` |
 | 7 710 фото read-only, без генерации миниатюр | `wp-content/mu-plugins/catalog-photos-optimize.php` |
+| Калькулятор бильярдной с 3D-моделью: шорткод `[bm_room_calc]` (главная, категория столов, пустые ячейки сетки) | `themes/bilmaster/assets/room-calc.js` |
+| SEO-сетка «игра × размер»: пирамида 7–12, пул 7–9, снукер 10–12 фт | `import/seo_grid.php` |
 | Сборка пакета импорта из файлов проекта (SEO-xlsx, JSON, catalog.db доноров) | `import/build_bundle.py`, `import/build_services.py` |
 | Импорт структуры и товаров | `import/import_structure.php`, `import/import_products.php`, `import/import_faq.php` |
 | Приёмка по разделу 5 ТЗ | `import/acceptance.py`, `import/donor_sql_check.sql` |
@@ -31,6 +33,7 @@ python3 -I import/build_services.py
 for o in 0 500 1000 1500 2000 2500; do ./wp.sh eval-file /import/import_products.php $o 500; done
 ./wp.sh eval-file /import/import_products.php links
 ./wp.sh eval-file /import/import_faq.php
+./wp.sh eval-file /import/seo_grid.php        # сетка «игра × размер» (после структуры)
 ./wp.sh yoast index --reindex --skip-confirmation
 python3 -I import/acceptance.py http://localhost:8120
 ```

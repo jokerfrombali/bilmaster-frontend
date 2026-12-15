@@ -262,9 +262,14 @@ def main():
                 tax[ATTR_TAX[k2]].append(v2[:80])
             else:
                 attrs.append([k2, v2[:200]])
-        m = re.search(r"\b(6|7|8|9|10|11|12)\s*(фут|ф\b|ft)", (d.get("name") or p["h1"]).lower())
-        if p["target_cat_pid"] in ("PG-003", "PG-004", "PG-005", "PG-006", "PG-007") and m and not tax.get("size"):
-            tax["size"].append(f"{m.group(1)} футов")
+        if p["target_cat_pid"] in ("PG-003", "PG-004", "PG-005", "PG-006", "PG-007"):
+            # у столов «Размер» = футы из названия; диаметр шаров — отдельной характеристикой
+            for v in tax.pop("size", []):
+                if "мм" in v:
+                    attrs.append(["Диаметр шаров", v])
+            m = re.search(r"(?<!\d)(3|4|5|6|7|8|9|10|11|12)\s*-?\s*(футов|фута|фут|фт|ф\b|ft)", (d.get("name") or p["h1"]).lower())
+            if m:
+                tax["size"] = [f"{m.group(1)} " + ("фута" if m.group(1) in ("3", "4") else "футов")]
         imgs = []
         for u in json.loads(d.get("image_urls_json") or "[]"):
             if u in imgmap:

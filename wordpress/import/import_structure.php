@@ -127,6 +127,9 @@ foreach ($B['filters'] as $f) {
     $filters[$f['slug']] = ['id' => $f['id'], 'url' => $f['url'], 'h1' => $f['h1'], 'title' => $f['title'], 'desc' => $f['desc'], 'kw' => $f['kw'],
         'parent_term' => $parent, 'term_id' => $tid, 'type' => $f['type'], 'label' => $f['type'] === 'Бренд × Категория' ? $label : preg_replace('/\s*\(.*\)$/u', '', $f['h1'])];
 }
+foreach ((array) get_option('bm_filters', []) as $k => $old) {   // сетку «игра × размер» (seo_grid.php) не теряем
+    if (!empty($old['grid'])) $filters[$k] = isset($filters[$k]) ? $filters[$k] + ['grid' => $old['grid']] : $old;
+}
 update_option('bm_filters', $filters);
 $log('SEO-фильтры: ' . count($filters));
 

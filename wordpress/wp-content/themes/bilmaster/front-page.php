@@ -13,23 +13,20 @@ uasort($size_filters, fn($a, $b) => (int) $b['label'] <=> (int) $a['label']);
 $A = BM_URI . '/assets/';
 ?>
 <div class="bm-wrap">
-	<section class="bm-hero">
-		<div class="bm-slide" style="--hero:url(<?php echo esc_url($A . 'room.jpg'); ?>);--hero-sm:url(<?php echo esc_url($A . 'room-sm.jpg'); ?>)">
-			<span class="bm-tag">Шоурум в Москве</span>
-			<h1>Бильярдные столы 7–12 футов с&nbsp;доставкой и&nbsp;сборкой</h1>
-			<p>Русская пирамида, пул и снукер. Плита из сланца, массив дуба и ясеня. Сборка и выверка плиты — нашими мастерами.</p>
-			<a class="bm-btn bm-btn--pop" href="<?php echo esc_url(get_term_link($tables)); ?>">Выбрать стол →</a>
-			<span class="bm-phtag">Русская пирамида · 12 футов</span>
-		</div>
-		<div class="bm-side">
-			<a class="bm-promo bm-promo--a" style="--bg:url(<?php echo esc_url($A . 'service-sm.jpg'); ?>)" href="<?php echo esc_url(get_permalink($peret)); ?>">
-				<span class="bm-tag bm-tag--red">За 1 день</span><h2>Перетяжка стола <?php echo esc_html(get_post_meta($peret->ID ?? 0, 'bm_from', true)); ?></h2><p>Выезд мастера по Москве и МО, сукно Iwan Simonis, Hainsworth, Eurosprint</p>
-			</a>
-			<a class="bm-promo bm-promo--b" style="--bg:url(<?php echo esc_url($A . 'service-sm.jpg'); ?>)" href="<?php echo esc_url(get_permalink($sborka)); ?>">
-				<h2>Сборка и ремонт столов</h2><p>Выверка плиты 0,1 мм, замена резины и луз</p>
-			</a>
-		</div>
+	<section class="bm-hero3" style="--hero:url(<?php echo esc_url($A . 'room.jpg'); ?>)">
+		<span class="bm-tag">Калькулятор бильярдной · 3D</span>
+		<h1>Бильярдные столы 7–12 футов: подберём размер под вашу комнату</h1>
+		<p class="bm-lead-p">Введите длину и ширину помещения — покажем стол в 3D, место для кия и подходящие модели. Доставка, сборка и выверка плиты — нашими мастерами.</p>
+		<?php echo do_shortcode('[bm_room_calc mode="hero"]'); ?>
 	</section>
+	<div class="bm-promos">
+		<a class="bm-promo bm-promo--a" style="--bg:url(<?php echo esc_url($A . 'service-sm.jpg'); ?>)" href="<?php echo esc_url(get_permalink($peret)); ?>">
+			<span class="bm-tag bm-tag--red">За 1 день</span><h2>Перетяжка стола <?php echo esc_html(get_post_meta($peret->ID ?? 0, 'bm_from', true)); ?></h2><p>Выезд мастера по Москве и МО, сукно Iwan Simonis, Hainsworth, Eurosprint</p>
+		</a>
+		<a class="bm-promo bm-promo--b" style="--bg:url(<?php echo esc_url($A . 'service-sm.jpg'); ?>)" href="<?php echo esc_url(get_permalink($sborka)); ?>">
+			<h2>Сборка и ремонт столов</h2><p>Выверка плиты 0,1 мм, замена резины и луз</p>
+		</a>
+	</div>
 
 	<div class="bm-adv">
 		<div><?php echo bm_icon('table'); ?><span><b><?php echo bm_cat_total($tables); ?> столов</b>в шоуруме и под заказ</span></div>
@@ -49,7 +46,7 @@ $A = BM_URI . '/assets/';
 		<nav class="bm-chips">
 			<?php foreach (get_terms(['taxonomy' => 'product_cat', 'parent' => $tables->term_id, 'hide_empty' => false]) as $t) echo '<a class="bm-chip" href="' . esc_url(get_term_link($t)) . '">' . esc_html($t->name) . '</a>'; ?>
 		</nav>
-		<nav class="bm-chips bm-chips--sq"><?php foreach ($size_filters as $f) echo '<a class="bm-chip" href="' . esc_url(home_url($f['url'])) . '">' . esc_html(preg_replace('/^Бильярдные столы\s*/u', '', $f['label'])) . '</a>'; ?></nav>
+		<?php echo bm_grid_table(); ?>
 		<?php echo do_shortcode('[products limit="8" columns="4" category="bilyardnye-stoly" orderby="price" order="DESC"]'); ?>
 	</section>
 

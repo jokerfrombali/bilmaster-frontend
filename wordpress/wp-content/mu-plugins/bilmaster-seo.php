@@ -87,8 +87,13 @@ add_filter('wpseo_canonical', function ($c) {
     }
     return $c;
 });
+function bm_filter_count($f) {
+    $t = get_term((int) ($f['term_id'] ?? 0), 'bm_filter');
+    return ($t && !is_wp_error($t)) ? (int) $t->count : 0;
+}
 add_filter('wpseo_robots', function ($r) {
     if (bm_facet_query()) return 'noindex, follow';
+    if (($f = bm_filter_current()) && bm_filter_count($f) === 0) return 'noindex, follow';  // пустая ячейка сетки — до появления товаров
     if (is_cart() || is_checkout() || is_account_page() || is_search()) return 'noindex, nofollow';
     return $r;
 });
@@ -116,7 +121,7 @@ add_action('init', function () {
     $wpseo_sitemaps->register_sitemap('bm-filters', function () {
         global $wpseo_sitemaps;
         $x = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-        foreach ((array) get_option('bm_filters', []) as $f) $x .= '<url><loc>' . esc_url(home_url($f['url'])) . '</loc></url>';
+        foreach ((array) get_option('bm_filters', []) as $f) if (bm_filter_count($f) > 0) $x .= '<url><loc>' . esc_url(home_url($f['url'])) . '</loc></url>';
         $wpseo_sitemaps->set_sitemap($x . '</urlset>');
     });
 }, 20);
@@ -214,3 +219,16 @@ remove_action('woocommerce_archive_description', 'woocommerce_taxonomy_archive_d
 add_filter('wpseo_exclude_from_sitemap_by_post_ids', function ($ids) {
     return array_merge((array) $ids, array_filter([wc_get_page_id('cart'), wc_get_page_id('checkout'), wc_get_page_id('myaccount')]));
 });
+
+// Пустая посадочная «игра × размер»: подбор под заказ + калькулятор + соседние размеры
+add_action('woocommerce_no_products_found', function () {
+    $f = bm_filter_current();
+    if (!$f || empty($f['grid'])) return;
+    $near = [];
+    foreach ((array) get_option('bm_filters', []) as $x) {
+        if (!empty($x['grid']) && $x['grid']['game'] === $f['grid']['game'] && $x['url'] !== $f['url'] && bm_filter_count($x) > 0) $near[] = '<a class="bm-chip" href="' . esc_url(home_url($x['url'])) . '">' . esc_html($x['label']) . '</a>';
+    }
+    echo '<div class="bm-empty"><h2>Привезём под заказ</h2><p>Столы этого размера сейчас поставляем под заказ: подберём модель, материал и плиту, доставим и соберём. Рассчитайте, поместится ли стол в вашу комнату.</p>'
+        . ($near ? '<nav class="bm-chips">В наличии: ' . implode('', $near) . '</nav>' : '')
+        . '<a class="bm-btn" href="' . esc_url(home_url('/kontakty/#zayavka')) . '">Заказать подбор</a></div>' . do_shortcode('[bm_room_calc game="' . esc_attr($f['grid']['game']) . '"]');
+}, 5);
